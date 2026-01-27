@@ -1,0 +1,298 @@
+/*
+  FreeDoggie — single page portfolio
+
+  Hero image placeholder:
+  - Drop an image at: ./assets/dog-hero.jpg
+  - Or change this variable to another path/filename.
+*/
+
+:root {
+  /* Put your hero image in the repo root, or update this path */
+  --hero-image: url("./doggo background.png");
+  --bg-0: #050812;
+  --bg-1: #080a1a;
+  --ink: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(255, 255, 255, 0.14);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  --radius: 16px;
+}
+
+/* Makes width/height calculations more predictable */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: radial-gradient(1200px 900px at 20% 10%, #1a1f3b 0%, transparent 50%),
+    radial-gradient(900px 700px at 85% 20%, #15264f 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 55%, #060913 100%);
+}
+
+a {
+  color: inherit;
+}
+
+/* TOP HEADER (simple text nav) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 8, 18, 0.35);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* HERO */
+.hero {
+  min-height: 92vh;
+  display: grid;
+  align-items: center;
+  position: relative;
+  padding: 56px 16px;
+
+  /* Fallback gradients sit under the image; if the image is missing, gradients still show. */
+  background-image: radial-gradient(1200px 900px at 20% 10%, rgba(26, 31, 59, 0.9) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(5, 8, 18, 0.2) 0%, rgba(5, 8, 18, 0.85) 85%),
+    var(--hero-image);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Subtle overlay for readability */
+  background: radial-gradient(900px 700px at 25% 40%, rgba(0, 0, 0, 0.15) 0%, transparent 55%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 8px;
+}
+
+.hero-eyebrow {
+  margin: 0 0 14px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(64px, 10vw, 140px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+
+  /* left + slightly below center vibe */
+  max-width: 12ch;
+}
+
+.hero-quote {
+  margin: 18px 0 0;
+  font-size: clamp(16px, 2.2vw, 20px);
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 52ch;
+}
+
+/* When the dropdown panel is open, fade the hero text so it doesn't fight the panel content */
+.panel-open .hero-title {
+  opacity: 0.08;
+  filter: blur(1px);
+}
+
+.panel-open .hero-eyebrow,
+.panel-open .hero-quote {
+  opacity: 0.25;
+}
+
+/* MAIN + NAV STRIP */
+.main {
+  padding: 0 0 80px;
+}
+
+.resume {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.section-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 6px 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.section-pill:hover {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.section-pill:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 4px;
+}
+
+.section-pill.is-active {
+  color: rgba(255, 255, 255, 0.98);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* PANEL (space background + glass card) */
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding: 0 16px 16px;
+}
+
+.panel-shell {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.38);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* “Reflect the hero image” behind the dropdown content (blurred image layer, crisp text on top) */
+.panel-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.1);
+  transform: scale(1.12);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.panel-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 8, 18, 0.55) 0%, rgba(5, 8, 18, 0.78) 100%);
+  pointer-events: none;
+}
+
+.panel-card {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 6px 2px;
+  max-height: min(70vh, 680px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1; /* ensures text sits above ::before/::after layers */
+}
+
+.panel-content h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.panel-content h3 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.panel-content p {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.panel-content small {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.panel-content ul {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.panel-content li {
+  margin: 6px 0;
+}
+
+.panel-content article {
+  padding: 10px 0;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* Reduced motion: no hover lift / transitions */
+@media (prefers-reduced-motion: reduce) {
+  .section-pill {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header-inner {
+    gap: 12px;
+  }
+}
+
+

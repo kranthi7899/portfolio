@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FreeDoggie — Portfolio / Resume</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Site header">
+      <div class="site-header-inner">
+        <div class="brand" aria-label="Site name">FreeDoggie</div>
+
+        <nav class="section-nav" aria-label="Resume sections">
+          <button class="section-pill" type="button" data-section="summary">Summary</button>
+          <button class="section-pill" type="button" data-section="skills">Skills</button>
+          <button class="section-pill" type="button" data-section="experience">Experience</button>
+          <button class="section-pill" type="button" data-section="projects">Projects</button>
+          <button class="section-pill" type="button" data-section="education">Education</button>
+          <button class="section-pill" type="button" data-section="extras">Extras</button>
+          <button class="section-pill" type="button" data-section="contact">Contact</button>
+        </nav>
+      </div>
+
+      <div id="panel" class="panel" hidden>
+        <div class="panel-shell" role="region" aria-live="polite" aria-label="Section content">
+          <div class="panel-card">
+            <div id="panel-content" class="panel-content"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Free Guy vibes. Blue shirt. Tie energy. Zero taxes.</p>
+        <h1 id="hero-title" class="hero-title">FreeDoggie</h1>
+        <p class="hero-quote">“I don’t chase success. I chase the mailman. Same thing, really.”</p>
+      </div>
+    </section>
+
+    <main class="main">
+      <section class="resume" aria-label="Resume templates">
+        <!-- Keep existing resume content EXACTLY, just moved into templates for swapping -->
+        <template id="tpl-summary">
+          <section aria-labelledby="about-title">
+            <h2 id="about-title">Summary</h2>
+            <p>
+              FreeDoggie is a high-velocity morale specialist with a proven record in perimeter security,
+              hazard detection, and stakeholder happiness. Known for decisive communication (bark), rapid
+              incident response (sprint), and uncompromising loyalty to mission objectives (you). Currently
+              seeking a role with strong walk cadence, clear treat incentives, and a culture that respects
+              naps as “strategic recharging.”
+            </p>
+          </section>
+        </template>
+
+        <template id="tpl-skills">
+          <section aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+
+            <h3>Technical Skills (Dog Edition)</h3>
+            <ul>
+              <li>Barking-based alerting (low latency, high confidence)</li>
+              <li>Sniff-authentication &amp; identity verification (nose-first security model)</li>
+              <li>Perimeter patrol &amp; intrusion deterrence (fence-line compliance)</li>
+              <li>Vacuum threat detection (tier-1 escalation protocol)</li>
+              <li>Fetch &amp; retrieval operations (ball, stick, emotional support plush)</li>
+              <li>Leash navigation &amp; sidewalk routing (squirrel-aware pathing)</li>
+            </ul>
+
+            <h3>Analytical Skills (Operational Awareness)</h3>
+            <ul>
+              <li>Anomaly detection (identifies “not my human” at 30 feet)</li>
+              <li>Pattern recognition (walk schedule forecasting with tail-based confidence)</li>
+              <li>Risk management (stranger assessment + strategic side-eye)</li>
+              <li>Incentive optimization (treat ROI maximization under constraints)</li>
+              <li>Resource allocation (toy rotation to prevent burnout)</li>
+              <li>Root-cause analysis (who ate the sandwich; spoiler: not me)</li>
+            </ul>
+          </section>
+        </template>
+
+        <template id="tpl-experience">
+          <section aria-labelledby="experience-title">
+            <h2 id="experience-title">Experience</h2>
+
+            <article aria-labelledby="exp-1-title">
+              <h3 id="exp-1-title">K9 Security Associate — Neighborhood Patrol Unit</h3>
+              <p><strong>Location:</strong> Front Yard (HQ) • <strong>Dates:</strong> 2024–Present</p>
+              <ul>
+                <li>Maintained 24/7 perimeter coverage; achieved 100% mailman detection rate</li>
+                <li>De-escalated suspicious squirrels through proactive presence and targeted barking</li>
+                <li>Protected household assets (couch, snacks, vibes) with zero breaches*</li>
+              </ul>
+              <p><small>*One breach by cat; ongoing investigation.</small></p>
+            </article>
+
+            <article aria-labelledby="exp-2-title">
+              <h3 id="exp-2-title">Beach Lifeguard (Dog) — Coastal Good Boy Services</h3>
+              <p><strong>Location:</strong> Sunny Shoreline • <strong>Dates:</strong> Summers 2023–2024</p>
+              <ul>
+                <li>Monitored wave conditions and humans with questionable decisions (most of them)</li>
+                <li>Performed rapid-response retrievals of drifting toys and dignity</li>
+                <li>Enforced “no running near the snacks” safety policy</li>
+              </ul>
+            </article>
+
+            <article aria-labelledby="exp-3-title">
+              <h3 id="exp-3-title">Search &amp; Rescue Dog (Trainee) — Lost Sock Recovery Team</h3>
+              <p><strong>Location:</strong> Laundry Basin Region • <strong>Dates:</strong> 2022–2023</p>
+              <ul>
+                <li>Recovered missing socks under hostile dryer conditions</li>
+                <li>Improved scent-tracking accuracy via iterative sniffing and field validation</li>
+                <li>Delivered critical items to leadership (human) with enthusiastic handoff</li>
+              </ul>
+            </article>
+
+            <article aria-labelledby="exp-4-title">
+              <h3 id="exp-4-title">Therapy &amp; Companion Dog — Emotional Support Operations</h3>
+              <p><strong>Location:</strong> Anywhere You Sit Down • <strong>Dates:</strong> 2021–Present</p>
+              <ul>
+                <li>Reduced stress levels via calibrated cuddling and forehead boops</li>
+                <li>Provided silent listening services during meetings and existential spirals</li>
+                <li>Executed “walk break” interventions to prevent burnout</li>
+              </ul>
+            </article>
+
+            <article aria-labelledby="exp-5-title">
+              <h3 id="exp-5-title">Veterinary Clinic Greeter — Patient Experience (PX) Intern</h3>
+              <p><strong>Location:</strong> Vet Lobby • <strong>Dates:</strong> 2020–2021</p>
+              <ul>
+                <li>Welcomed patients with optimism despite “shots” sprint rumors</li>
+                <li>Coordinated waiting-room vibes; distributed approved tail wags</li>
+                <li>Maintained strong cross-team collaboration with staff and treat jar</li>
+              </ul>
+            </article>
+          </section>
+        </template>
+
+        <template id="tpl-projects">
+          <section aria-labelledby="projects-title">
+            <h2 id="projects-title">Projects</h2>
+
+            <article aria-labelledby="proj-1-title">
+              <h3 id="proj-1-title">Perimeter Defense System v1.0</h3>
+              <ul>
+                <li>Delivered 100% detection of mail delivery events (audible alerts included)</li>
+                <li>Reduced surprise doorbell incidents from “panic” to “prepared indignation”</li>
+                <li>Implemented night mode: silent patrol + immediate bark escalation on leaf movement</li>
+              </ul>
+            </article>
+
+            <article aria-labelledby="proj-2-title">
+              <h3 id="proj-2-title">Walk Schedule Prediction Model</h3>
+              <ul>
+                <li>Achieved &lt;2 minute accuracy using signals: keys jingle, shoe selection, “where’s my…”</li>
+                <li>Increased on-time departure rate by 35% via motivational staring</li>
+                <li>Deployed fallback strategy: sit directly on human’s feet</li>
+              </ul>
+            </article>
+
+            <article aria-labelledby="proj-3-title">
+              <h3 id="proj-3-title">Vacuum Threat Response Playbook</h3>
+              <ul>
+                <li>Classified vacuum as “red alert”; established safe zones behind couch pillars</li>
+                <li>Maintained continuous visual tracking during hostile roaming patterns</li>
+                <li>Post-incident recovery time improved by 60% with treats and reassurance</li>
+              </ul>
+            </article>
+
+            <article aria-labelledby="proj-4-title">
+              <h3 id="proj-4-title">Treat Incentive System (TIS)</h3>
+              <ul>
+                <li>Negotiated performance-based compensation: sit, stay, shake, dramatic roll-over</li>
+                <li>Improved compliance reliability from “maybe” to “immediately” during snack hours</li>
+                <li>Introduced transparency: treats are the KPI, humans are the stakeholders</li>
+              </ul>
+            </article>
+          </section>
+        </template>
+
+        <template id="tpl-education">
+          <section aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <ul>
+              <li><strong>Obedience School</strong> — Sit, Stay &amp; Strategic Eye Contact (Certificate)</li>
+              <li><strong>Self-Study</strong> — Advanced Fetch Theory, Scent Systems, Doorbell Forensics</li>
+            </ul>
+          </section>
+        </template>
+
+        <template id="tpl-extras">
+          <section aria-labelledby="extras-title">
+            <h2 id="extras-title">Extras / Philosophy</h2>
+            <ul>
+              <li>Default stance: curious, calm, and ready to sprint for no reason</li>
+              <li>Belief system: “If it falls on the floor, it belongs to the team (me)”</li>
+              <li>Work style: high focus, high naps, high loyalty</li>
+            </ul>
+          </section>
+        </template>
+
+        <template id="tpl-contact">
+          <section aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact</h2>
+            <ul>
+              <li>
+                <strong>Email:</strong>
+                <a href="mailto:freedoggie@treatmail.com">freedoggie@treatmail.com</a>
+              </li>
+              <li><strong>Location:</strong> Wherever the sunbeam hits</li>
+              <li><strong>Availability:</strong> Immediately (unless currently napping)</li>
+            </ul>
+          </section>
+        </template>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const body = document.body;
+        const panel = document.getElementById("panel");
+        const panelContent = document.getElementById("panel-content");
+        const nav = document.querySelector(".section-nav");
+        const header = document.querySelector(".site-header");
+        const pills = Array.from(document.querySelectorAll(".section-pill"));
+
+        const templateByKey = {
+          summary: document.getElementById("tpl-summary"),
+          skills: document.getElementById("tpl-skills"),
+          experience: document.getElementById("tpl-experience"),
+          projects: document.getElementById("tpl-projects"),
+          education: document.getElementById("tpl-education"),
+          extras: document.getElementById("tpl-extras"),
+          contact: document.getElementById("tpl-contact"),
+        };
+
+        let hideTimer = null;
+        let activeKey = null;
+
+        function clearHideTimer() {
+          if (hideTimer) window.clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+
+        function setActivePill(key) {
+          pills.forEach((btn) => {
+            const isActive = btn.dataset.section === key;
+            btn.classList.toggle("is-active", isActive);
+            btn.setAttribute("aria-expanded", isActive ? "true" : "false");
+          });
+        }
+
+        function showPanel(key) {
+          const tpl = templateByKey[key];
+          if (!tpl) return;
+
+          clearHideTimer();
+          activeKey = key;
+          setActivePill(key);
+
+          panel.hidden = false;
+          body.classList.add("panel-open");
+
+          // Swap content (clone so templates stay intact)
+          panelContent.innerHTML = "";
+          panelContent.appendChild(tpl.content.cloneNode(true));
+        }
+
+        function hidePanelSoon() {
+          clearHideTimer();
+          hideTimer = window.setTimeout(() => {
+            // Only hide if focus isn't inside header/panel area
+            const activeEl = document.activeElement;
+            const hasFocusInside = activeEl && header.contains(activeEl);
+
+            if (!hasFocusInside) {
+              panel.hidden = true;
+              activeKey = null;
+              setActivePill(null);
+              panelContent.innerHTML = "";
+              body.classList.remove("panel-open");
+            }
+          }, 80);
+        }
+
+        // Hover behavior
+        pills.forEach((btn) => {
+          btn.addEventListener("mouseenter", () => showPanel(btn.dataset.section));
+          btn.addEventListener("focus", () => showPanel(btn.dataset.section));
+        });
+
+        // Treat the whole header (nav + dropdown) as the "active area".
+        // Leaving the header closes the panel (and removes its scrollbar).
+        header.addEventListener("mouseenter", clearHideTimer);
+        header.addEventListener("mouseleave", hidePanelSoon);
+
+        // Keyboard behavior: tab away collapses panel
+        header.addEventListener("focusout", () => {
+          window.setTimeout(() => {
+            const activeEl = document.activeElement;
+            const hasFocusInside = activeEl && header.contains(activeEl);
+            if (!hasFocusInside) hidePanelSoon();
+          }, 0);
+        });
+
+        // ESC closes panel
+        header.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          panel.hidden = true;
+          activeKey = null;
+          setActivePill(null);
+          panelContent.innerHTML = "";
+          body.classList.remove("panel-open");
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+
